@@ -37,8 +37,7 @@ public class Juego {
                         + fallos + "/" + Dibujo.MAX_FALLOS);
             }
         }
-        System.out.println("\n" + Dibujo.dibujar(fallos));
-        System.out.println("\nPalabra: " + palabra.mostrar());
+        mostrarResultado();
     }
 
     private char pedirLetra() {
@@ -60,5 +59,21 @@ public class Juego {
             }
             return letra;
         }
+    }
+
+    private void mostrarResultado() {
+        System.out.println("\n" + Dibujo.dibujar(fallos));
+        System.out.println("\nPalabra: " + palabra.mostrar());
+        if (palabra.estaCompleta()) {
+            System.out.println("\n*** ¡HAS GANADO! Has acertado la palabra "
+                    + palabra.getSecreta() + " con " + fallos + " fallo(s). ***");
+        } else {
+            System.out.println("\n*** HAS PERDIDO. La palabra era "
+                    + palabra.getSecreta() + ". ***");
+        }
+    }
+
+    public boolean haGanado() {
+        return palabra.estaCompleta();
     }
 }
