@@ -23,6 +23,27 @@ public class Palabra {
         return sb.toString();
     }
 
+        public boolean probarLetra(char letra) {
+        letra = Character.toUpperCase(letra);
+        boolean acierto = false;
+        for (int i = 0; i < secreta.length(); i++) {
+            if (secreta.charAt(i) == letra) {
+                descubiertas[i] = true;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
+
+    public boolean estaCompleta() {
+        for (boolean d : descubiertas) {
+            if (!d) {
+                return false;
+            }
+        }
+        return true;
+    }
+    
     public String getSecreta() {
         return secreta;
     }
