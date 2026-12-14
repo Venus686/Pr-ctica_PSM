@@ -7,6 +7,7 @@ public class Juego {
     private final Scanner teclado;
     private final Palabra palabra;
     private final List<Character> letrasUsadas = new ArrayList<>();
+    private int fallos = 0;
 
     public Juego(Scanner teclado, String secreta) {
         this.teclado = teclado;
@@ -15,8 +16,10 @@ public class Juego {
 
     public void jugar() {
         System.out.println("=== EL AHORCADO ===");
+        System.out.println("Adivina la palabra. Tienes " + Dibujo.MAX_FALLOS + " fallos.");
 
-        while (!palabra.estaCompleta()) {
+        while (!palabra.estaCompleta() && fallos < Dibujo.MAX_FALLOS) {
+            System.out.println("\n" + Dibujo.dibujar(fallos));
             System.out.println("\nPalabra: " + palabra.mostrar());
             System.out.println("Letras usadas: " + letrasUsadas);
 
@@ -29,9 +32,12 @@ public class Juego {
             if (palabra.probarLetra(letra)) {
                 System.out.println("¡Bien! La letra " + letra + " está en la palabra.");
             } else {
-                System.out.println("La letra " + letra + " no está.");
+                fallos++;
+                System.out.println("La letra " + letra + " no está. Fallos: "
+                        + fallos + "/" + Dibujo.MAX_FALLOS);
             }
         }
+        System.out.println("\n" + Dibujo.dibujar(fallos));
         System.out.println("\nPalabra: " + palabra.mostrar());
     }
 
