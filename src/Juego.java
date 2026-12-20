@@ -46,15 +46,15 @@ public class Juego {
             if (!teclado.hasNextLine()) {
                 return 0;
             }
-            String entrada = teclado.nextLine().trim().toUpperCase();
+            String entrada = teclado.nextLine().trim();
 
             if (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {
                 System.out.println("Escribe solo UNA letra.");
                 continue;
             }
-            char letra = entrada.charAt(0);
+            char letra = Palabra.normalizar(entrada.charAt(0));
             if (letrasUsadas.contains(letra)) {
-                System.out.println("Ya has usado la letra " + letra + ". Prueba otra.");
+                System.out.println("Ya has usado la letra " + letra + ". No cuenta como fallo, prueba otra.");
                 continue;
             }
             return letra;

@@ -4,8 +4,27 @@ public class Palabra {
     private final boolean[] descubiertas;
 
     public Palabra(String secreta) {
-        this.secreta = secreta.toUpperCase();
+        this.secreta = normalizar(secreta.toUpperCase());
         this.descubiertas = new boolean[this.secreta.length()];
+    }
+
+    public static char normalizar(char c) {
+        switch (Character.toUpperCase(c)) {
+            case 'Á': return 'A';
+            case 'É': return 'E';
+            case 'Í': return 'I';
+            case 'Ó': return 'O';
+            case 'Ú': case 'Ü': return 'U';
+            default: return Character.toUpperCase(c);
+        }
+    }
+
+    public static String normalizar(String texto) {
+        StringBuilder sb = new StringBuilder();
+        for (char c : texto.toCharArray()) {
+            sb.append(normalizar(c));
+        }
+        return sb.toString();
     }
 
     public String mostrar() {
@@ -23,8 +42,8 @@ public class Palabra {
         return sb.toString();
     }
 
-        public boolean probarLetra(char letra) {
-        letra = Character.toUpperCase(letra);
+    public boolean probarLetra(char letra) {
+        letra = normalizar(letra);
         boolean acierto = false;
         for (int i = 0; i < secreta.length(); i++) {
             if (secreta.charAt(i) == letra) {
@@ -43,7 +62,7 @@ public class Palabra {
         }
         return true;
     }
-    
+
     public String getSecreta() {
         return secreta;
     }
